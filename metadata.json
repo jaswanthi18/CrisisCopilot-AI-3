@@ -1,0 +1,12 @@
+{
+  "name": "CrisisCopilot AI",
+  "description": "AI-Powered Emergency Decision Assistant providing real-time emergency guidance, automated SOS alerts, and location-aware nearby medical mapping.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-bg: #070B14;
+  --color-brand-red: #FF3B3B;
+  --color-brand-red-hover: #E02E2E;
+  --color-brand-glass: rgba(15, 23, 42, 0.45);
+  --color-brand-glass-border: rgba(255, 59, 59, 0.15);
+  --color-brand-glass-border-light: rgba(255, 255, 255, 0.08);
+}
+
+/* Custom visual utilities for Apple + Stripe styling */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #070B14;
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Emergency red glow pulse keyframe */
+@keyframes emergency-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.15;
+    filter: blur(80px);
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.28;
+    filter: blur(100px);
+  }
+}
+
+/* Smart ring-like pulse for the SOS button */
+@keyframes sos-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+    box-shadow: 0 0 0 0 rgba(255, 59, 59, 0.7);
+  }
+  70% {
+    transform: scale(1.1);
+    opacity: 0.3;
+    box-shadow: 0 0 0 35px rgba(255, 59, 59, 0);
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+    box-shadow: 0 0 0 0 rgba(255, 59, 59, 0);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070B14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 59, 59, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 59, 59, 0.6);
+}
+
+/* Premium micro-styling helpers */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-red {
+  background: rgba(255, 59, 59, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 59, 59, 0.15);
+}
+
+.glow-red {
+  box-shadow: 0 0 20px rgba(255, 59, 59, 0.3);
+}
+
+.emergency-pulse {
+  background: radial-gradient(circle, rgba(255, 59, 59, 0.15) 0%, transparent 70%);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FF3B3B;
+  box-shadow: 0 0 8px #FF3B3B;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #FFFFFF 0%, #A5B4FC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-red {
+  background: linear-gradient(135deg, #FF7676 0%, #FF3B3B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hide scrollbars but allow scrolling */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
